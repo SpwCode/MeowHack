@@ -14,6 +14,7 @@ import net.minecraft.block.*;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Items;
 import net.minecraft.network.packet.c2s.play.CloseHandledScreenC2SPacket;
+import net.minecraft.registry.tag.ItemTags;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.math.BlockPos;
@@ -52,9 +53,14 @@ public class RocketRight extends Module {
                 this.mc.currentScreen == null &&
                 mc.player.isGliding() &&
                 !isLookingAtContainer() &&
-                (this.mc.player.getMainHandStack().isEmpty() ||
-                    (useBlocks.get() && this.mc.player.getMainHandStack().getItem() instanceof BlockItem) ||
-                    !(this.mc.player.getMainHandStack().getItem() instanceof BlockItem))) {
+                (mc.player.getMainHandStack().isIn(ItemTags.SWORDS) ||
+                    mc.player.getMainHandStack().isIn(ItemTags.PICKAXES) ||
+                    mc.player.getMainHandStack().isIn(ItemTags.AXES) ||
+                    mc.player.getMainHandStack().isIn(ItemTags.SHOVELS) ||
+                    mc.player.getMainHandStack().isIn(ItemTags.HOES) ||
+                    this.mc.player.getMainHandStack().isEmpty() ||
+                    (useBlocks.get() && this.mc.player.getMainHandStack().getItem() instanceof BlockItem))) {
+
 
                 if (useFireworkFromInventory(8)) { // 8 - это номер слота хотбара (0-8)
                     ticksLeft = FireworkDelay.get() * 20;

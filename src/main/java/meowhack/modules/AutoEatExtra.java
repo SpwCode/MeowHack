@@ -92,9 +92,9 @@ public class AutoEatExtra extends Module {
         .description("The level of hunger you eat at.")
         .defaultValue(19)
         .min(1)
-        .max(19)
+        .max(20)
         .sliderMin(1)
-        .sliderMax(19)
+        .sliderMax(20)
         .build()
     );
 

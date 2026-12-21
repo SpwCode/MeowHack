@@ -3,6 +3,7 @@ package meowhack;
 import meowhack.commands.Calculator;
 import meowhack.hud.HudExperience;
 import com.mojang.logging.LogUtils;
+import meowhack.hud.ItemsNear;
 import meowhack.modules.*;
 import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
@@ -26,6 +27,7 @@ public class AddonTemplate extends MeteorAddon {
         Modules.get().add(new AreaScan());
         Modules.get().add(new AreaScanNether());
         Modules.get().add(new AutoCraftHelper());
+        Modules.get().add(new AutoCrossbowEnchanter());
         Modules.get().add(new AutoCraftReject());
         Modules.get().add(new AutoEatExtra());
         Modules.get().add(new AutoEnchBeta());
@@ -54,6 +56,7 @@ public class AddonTemplate extends MeteorAddon {
 
         // HUD
         Hud.get().register(HudExperience.INFO);
+        Hud.get().register(ItemsNear.INFO);
     }
 
     @Override

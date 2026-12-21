@@ -4,7 +4,8 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "ExampleMixin",
-    "SecondMixin"
+    "SecondMixin",
+    "KillAuraMixin"
   ],
   "injectors": {
     "defaultRequire": 1
