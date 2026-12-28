@@ -1,5 +1,6 @@
 package meowhack.mixin;
 
+import meowhack.modules.VanillaFly;
 import meowhack.modules.VanillaFlyHighway;
 import meteordevelopment.meteorclient.mixininterface.ICamera;
 import meteordevelopment.meteorclient.systems.modules.Modules;
@@ -14,10 +15,13 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
         @ModifyArgs(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/Camera;setRotation(FF)V"))
         private void onUpdateSetRotationArgs(Args args) {
 
-            VanillaFlyHighway vanillaFly = Modules.get().get(VanillaFlyHighway.class);
+            VanillaFlyHighway vanillaFlyHighway = Modules.get().get(VanillaFlyHighway.class);
+            VanillaFly vanillaFly = Modules.get().get(VanillaFly.class);
 
+            if (vanillaFlyHighway.isActive() && vanillaFlyHighway.freeLook.get()) {
+                args.set(1, vanillaFlyHighway.cameraPitch);
+            }
             if (vanillaFly.isActive() && vanillaFly.freeLook.get()) {
-                //args.set(0, vanillaFly.cameraYaw);
                 args.set(1, vanillaFly.cameraPitch);
             }
         }
