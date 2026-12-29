@@ -19,6 +19,18 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.ItemEntity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+import meteordevelopment.meteorclient.events.render.Render3DEvent;
+import meteordevelopment.meteorclient.renderer.ShapeMode;
+import meteordevelopment.meteorclient.utils.render.RenderUtils;
+import meteordevelopment.meteorclient.utils.render.color.Color;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Box;
+import net.minecraft.util.math.MathHelper;
+
 
 import java.util.*;
 
@@ -38,10 +50,21 @@ public class ItemsNear extends HudElement {
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
     private final SettingGroup sgItems = settings.createGroup("Items");
+    private final SettingGroup sgAlert = settings.createGroup("Alert");
 
     private final Setting<Boolean> renderItems = sgGeneral.add(new BoolSetting.Builder()
         .name("items")
         .defaultValue(true)
+        .build());
+
+    private final Setting<Integer> scanRange = sgGeneral.add(new IntSetting.Builder()
+        .name("scan-range")
+        .description("Радиус поиска предметов вокруг игрока (в блоках).")
+        .defaultValue(128)
+        .min(16)
+        .max(512)
+        .sliderMin(16)
+        .sliderMax(512)
         .build());
 
     private final Setting<Integer> scanDelay = sgGeneral.add(new IntSetting.Builder()
@@ -76,12 +99,12 @@ public class ItemsNear extends HudElement {
 
     private final Setting<SettingColor> color = sgItems.add(new ColorSetting.Builder()
         .name("color")
-        .defaultValue(new SettingColor(255,255,255))
+        .defaultValue(new SettingColor(255, 255, 255))
         .build());
 
     private final Setting<SettingColor> enchantedColor = sgItems.add(new ColorSetting.Builder()
         .name("enchanted-color")
-        .defaultValue(new SettingColor(255,0,255))
+        .defaultValue(new SettingColor(255, 0, 255))
         .build());
 
     private final Setting<ItemsSort> sortType = sgItems.add(new EnumSetting.Builder<ItemsSort>()
@@ -94,10 +117,107 @@ public class ItemsNear extends HudElement {
         .defaultValue(false)
         .build());
 
+    /* ---------------- ALERT SETTINGS ---------------- */
+
+    private final Setting<Boolean> enableAlert = sgAlert.add(new BoolSetting.Builder()
+        .name("enable-alert")
+        .description("Показывать крупное уведомление при обнаружении ценных предметов.")
+        .defaultValue(true)
+        .build());
+
+    private final Setting<List<Item>> alertItems = sgAlert.add(new ItemListSetting.Builder()
+        .name("alert-items")
+        .description("Список предметов, вызывающих тревогу.")
+        .defaultValue(getDefaultAlertItems())
+        .visible(enableAlert::get)
+        .build());
+
+    private final Setting<Boolean> alertSound = sgAlert.add(new BoolSetting.Builder()
+        .name("alert-sound")
+        .description("Проигрывать звуковой сигнал тревоги.")
+        .defaultValue(true)
+        .visible(enableAlert::get)
+        .build());
+
+    private final Setting<Integer> alertCooldown = sgAlert.add(new IntSetting.Builder()
+        .name("alert-cooldown")
+        .description("Задержка (в секундах) перед повторным оповещением о том же предмете.")
+        .defaultValue(10)
+        .min(1)
+        .sliderMax(60)
+        .visible(enableAlert::get)
+        .build());
+
+    private final SettingGroup sgTracers = settings.createGroup("Tracers");
+
+    private final Setting<Boolean> tracers = sgTracers.add(new BoolSetting.Builder()
+        .name("tracers")
+        .description("Рисовать линии (трейсеры) до предметов на земле.")
+        .defaultValue(true)
+        .build());
+
+    private final Setting<Boolean> tracerBox = sgTracers.add(new BoolSetting.Builder()
+        .name("tracer-box")
+        .description("Подсвечивать хитбокс самого предмета.")
+        .defaultValue(true)
+        .visible(tracers::get)
+        .build());
+
+    private final Setting<SettingColor> tracerColor = sgTracers.add(new ColorSetting.Builder()
+        .name("tracer-color")
+        .description("Цвет линии для обычных предметов.")
+        .defaultValue(new SettingColor(255, 255, 255, 180))
+        .visible(tracers::get)
+        .build());
+
+    private final Setting<SettingColor> alertTracerColor = sgTracers.add(new ColorSetting.Builder()
+        .name("alert-tracer-color")
+        .description("Цвет линии для ценных предметов из списка Alert.")
+        .defaultValue(new SettingColor(255, 50, 50, 255))
+        .visible(tracers::get)
+        .build());
+
     public enum ItemsSort {
         Distance,
         Count,
         Age
+    }
+
+    private static List<Item> getDefaultAlertItems() {
+        return Arrays.asList(
+            Items.ELYTRA,
+            Items.NETHERITE_HELMET,
+            Items.NETHERITE_CHESTPLATE,
+            Items.NETHERITE_LEGGINGS,
+            Items.NETHERITE_BOOTS,
+            Items.NETHERITE_SWORD,
+            Items.NETHERITE_PICKAXE,
+            Items.NETHERITE_AXE,
+            Items.NETHERITE_SHOVEL,
+            Items.NETHERITE_HOE,
+            Items.NETHERITE_INGOT,
+            Items.NETHERITE_BLOCK,
+            Items.NETHERITE_SCRAP,
+            Items.ANCIENT_DEBRIS,
+            Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE,
+            Items.SHULKER_BOX,
+            Items.WHITE_SHULKER_BOX,
+            Items.ORANGE_SHULKER_BOX,
+            Items.MAGENTA_SHULKER_BOX,
+            Items.LIGHT_BLUE_SHULKER_BOX,
+            Items.YELLOW_SHULKER_BOX,
+            Items.LIME_SHULKER_BOX,
+            Items.PINK_SHULKER_BOX,
+            Items.GRAY_SHULKER_BOX,
+            Items.LIGHT_GRAY_SHULKER_BOX,
+            Items.CYAN_SHULKER_BOX,
+            Items.PURPLE_SHULKER_BOX,
+            Items.BLUE_SHULKER_BOX,
+            Items.BROWN_SHULKER_BOX,
+            Items.GREEN_SHULKER_BOX,
+            Items.RED_SHULKER_BOX,
+            Items.BLACK_SHULKER_BOX
+        );
     }
 
     /* ---------------- DATA ---------------- */
@@ -112,6 +232,7 @@ public class ItemsNear extends HudElement {
     }
 
     private final List<ItemNode> items = new ArrayList<>();
+    private final Map<Item, Long> lastAlertTimes = new HashMap<>();
     private int wait;
 
     /* ---------------- SCALE ---------------- */
@@ -133,11 +254,18 @@ public class ItemsNear extends HudElement {
         Map<String, ItemNode> map = new HashMap<>();
 
         mc.world.getEntitiesByClass(ItemEntity.class,
-            mc.player.getBoundingBox().expand(64), item -> {
+            mc.player.getBoundingBox().expand(scanRange.get()), item -> {
 
                 ItemStack stack = item.getStack();
                 if (stack.isEmpty()) return false;
                 if (hiddenItems.get().contains(stack.getItem())) return false;
+
+                double dist = mc.player.distanceTo(item);
+
+                // Проверка на ценный предмет для Alert
+                if (enableAlert.get() && alertItems.get().contains(stack.getItem())) {
+                    triggerAlert(stack, dist);
+                }
 
                 boolean enchanted = !EnchantmentHelper.getEnchantments(stack).isEmpty();
                 String key = stack.getItem().toString() + enchanted;
@@ -156,7 +284,6 @@ public class ItemsNear extends HudElement {
                 node.count += stack.getCount();
                 node.age = Math.max(node.age, item.age);
 
-                double dist = mc.player.distanceTo(item);
                 if (dist < node.distance) node.distance = dist;
 
                 return false;
@@ -165,11 +292,9 @@ public class ItemsNear extends HudElement {
         items.addAll(map.values());
 
         // Сортировка
-        // Первый ключ: зачарованные идут первыми (true раньше false)
         Comparator<ItemNode> enchantedFirst = Comparator.comparing(n -> !n.enchanted);
 
-        // Второй ключ: выбранный пользователем тип сортировки
-        Comparator<ItemNode> bySort = switch(sortType.get()) {
+        Comparator<ItemNode> bySort = switch (sortType.get()) {
             case Count -> Comparator.comparingInt((ItemNode n) -> n.count).reversed();
             case Age -> Comparator.comparingInt(n -> n.age);
             default -> Comparator.comparingDouble(n -> n.distance);
@@ -177,35 +302,55 @@ public class ItemsNear extends HudElement {
 
         if (reverseSort.get()) bySort = bySort.reversed();
 
-        // Сначала группируем по зачарованию, внутри группы — по выбранной сортировке
         items.sort(enchantedFirst.thenComparing(bySort));
     }
 
-    /* ---------------- RENDER ---------------- */
+    private void triggerAlert(ItemStack stack, double distance) {
+        long now = System.currentTimeMillis();
+        Item item = stack.getItem();
+        long cooldownMs = alertCooldown.get() * 1000L;
 
+        if (now - lastAlertTimes.getOrDefault(item, 0L) < cooldownMs) return;
+        lastAlertTimes.put(item, now);
+
+        mc.inGameHud.setTitleTicks(5, 40, 10);
+        mc.inGameHud.setTitle(
+            Text.literal("!!! ВНИМАНИЕ !!!").formatted(Formatting.RED, Formatting.BOLD)
+        );
+        mc.inGameHud.setSubtitle(
+                Text.literal(stack.getName().getString() + " (" + (int) distance + "m)")
+            .formatted(Formatting.GOLD, Formatting.BOLD)
+);
+        if (alertSound.get() && mc.player != null) {
+            mc.player.playSound(SoundEvents.BLOCK_BELL_USE, 2.0f, 1.0f);
+            mc.player.playSound(SoundEvents.ENTITY_EXPERIENCE_ORB_PICKUP, 1.5f, 0.5f);
+        }
+    }
+    /* ---------------- RENDER ---------------- */
     @Override
     public void render(HudRenderer renderer) {
-
         if (!renderItems.get()) return;
         if (mc.currentScreen instanceof ChatScreen) return;
-
         double scale = getScale();
         double x = box.getRenderX();
         double y = box.getRenderY();
 
+        // показывает заглушку в редакторе HUD, если рядом нет предметов:
+        if (isInEditor() && items.isEmpty()) {
+            String line = "~ ItemsNear Hud ~";
+            renderer.text(line, x, y, RainbowColors.GLOBAL, true, scale);
+            box.setSize(renderer.textWidth(line) * scale, renderer.textHeight() * scale);
+            return;
+        }
+
         double yOffset = y;
         double maxWidth = 0;
-
         for (ItemNode node : items) {
-
             if (icon.get()) {
-                renderer.item(node.stack, (int)x, (int)yOffset, (float)(1.2f * scale), true);
+                renderer.item(node.stack, (int) x, (int) yOffset, (float) (1.2f * scale), true);
             }
-
-            String text = node.count + "x " + node.name + " " + (int)node.distance + "m";
-
+            String text = node.count + "x " + node.name + " " + (int) node.distance + "m";
             Color c = node.enchanted ? RainbowColors.GLOBAL : color.get();
-
             renderer.text(
                 text,
                 x + (icon.get() ? 20 * scale : 0),
@@ -214,16 +359,63 @@ public class ItemsNear extends HudElement {
                 true,
                 scale
             );
-
             double w = renderer.textWidth(text) * scale;
             if (w > maxWidth) maxWidth = w;
-
             yOffset += renderer.textHeight() * scale;
         }
-
         box.setSize(
             maxWidth + (icon.get() ? 20 * scale : 0),
             yOffset - y
         );
+    }
+    @EventHandler
+    private void onRender3D(Render3DEvent event) {
+        if (!tracers.get() || !Utils.canUpdate() || mc.world == null || mc.player == null) return;
+
+        double rangeSq = scanRange.get() * scanRange.get();
+
+        for (Entity entity : mc.world.getEntities()) {
+            if (!(entity instanceof ItemEntity itemEntity)) continue;
+            if (mc.player.squaredDistanceTo(itemEntity) > rangeSq) continue;
+
+            ItemStack stack = itemEntity.getStack();
+            if (stack.isEmpty()) continue;
+
+            // Игнорируем предметы из списка hidden-items
+            if (hiddenItems.get().contains(stack.getItem())) continue;
+
+            // Выбираем цвет (яркий для Alert-предметов, обычный для остальных)
+            Color lineColor = (enableAlert.get() && alertItems.get().contains(stack.getItem()))
+                ? alertTracerColor.get()
+                : tracerColor.get();
+
+            // Плавная интерполяция координат предмета для 60+ FPS без дерганий
+            double x = MathHelper.lerp(event.tickDelta, itemEntity.lastRenderX, itemEntity.getX());
+            double y = MathHelper.lerp(event.tickDelta, itemEntity.lastRenderY, itemEntity.getY()) + itemEntity.getHeight() / 2.0;
+            double z = MathHelper.lerp(event.tickDelta, itemEntity.lastRenderZ, itemEntity.getZ());
+
+            // Рисуем линию от центра прицела до предмета
+            event.renderer.line(
+                RenderUtils.center.x, RenderUtils.center.y, RenderUtils.center.z,
+                x, y, z,
+                lineColor
+            );
+
+            // Дополнительно обводим сам предмет 3D-боксом, чтобы его было видно в траве
+            if (tracerBox.get()) {
+                Box box = itemEntity.getBoundingBox();
+                double dx = x - itemEntity.getX();
+                double dy = (y - itemEntity.getHeight() / 2.0) - itemEntity.getY();
+                double dz = z - itemEntity.getZ();
+
+                event.renderer.box(
+                    box.offset(dx, dy, dz),
+                    new Color(lineColor.r, lineColor.g, lineColor.b, 40),
+                    lineColor,
+                    ShapeMode.Both,
+                    0
+                );
+            }
+        }
     }
 }

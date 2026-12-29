@@ -22,7 +22,7 @@ public class AreaScan extends Module {
     private final Setting<Integer> interval = sgGeneral.add(new IntSetting.Builder()
     .name("interval")
     .description("Interval between points")
-    .defaultValue(120)
+    .defaultValue(200)
     .min(1)
     .noSlider()
     .build()
