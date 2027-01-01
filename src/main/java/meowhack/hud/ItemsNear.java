@@ -306,6 +306,7 @@ public class ItemsNear extends HudElement {
     }
 
     private void triggerAlert(ItemStack stack, double distance) {
+        if (distance < 10.0) return;
         long now = System.currentTimeMillis();
         Item item = stack.getItem();
         long cooldownMs = alertCooldown.get() * 1000L;
