@@ -1,7 +1,7 @@
 package meowhack.modules;
 
 import fi.dy.masa.itemscroller.util.InventoryUtils;
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -26,7 +26,7 @@ import java.util.List;
 public class AutoSteal extends Module {
 
     public AutoSteal() {
-        super(AddonTemplate.CATEGORY, "Auto-Steal", "Вор какашек");
+        super(MeowHack.CATEGORY, "Auto-Steal", "Вор какашек");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

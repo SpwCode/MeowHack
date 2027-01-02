@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.IntSetting;
@@ -39,7 +39,7 @@ public class RocketRight extends Module {
     );
 
     public RocketRight() {
-        super(AddonTemplate.CATEGORY, "Rocket-Right", "Использовать ракеты из инвентаря или хотбара в полете, когда в руках меч или инструмент.");
+        super(MeowHack.CATEGORY, "Rocket-Right", "Использовать ракеты из инвентаря или хотбара в полете, когда в руках меч или инструмент.");
     }
 
     public void onActivate() {

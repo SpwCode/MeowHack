@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -52,7 +52,7 @@ public class BannerPlacer extends Module {
     private int timer;
 
     public BannerPlacer() {
-        super(AddonTemplate.CATEGORY, "Banner-Placer", "Automatically place banners.");
+        super(MeowHack.CATEGORY, "Banner-Placer", "Automatically place banners.");
     }
 
     @EventHandler

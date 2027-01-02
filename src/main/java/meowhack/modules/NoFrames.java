@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.entity.player.InteractBlockEvent;
 import meteordevelopment.meteorclient.events.entity.player.InteractEntityEvent;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -17,7 +17,7 @@ import net.minecraft.util.math.Vec3d;
 
 public class NoFrames extends Module {
     public NoFrames() {
-        super(AddonTemplate.CATEGORY, "no-frames", "Click through item frames and signs onto chests.");
+        super(MeowHack.CATEGORY, "no-frames", "Click through item frames and signs onto chests.");
     }
 
     // Обработка кликов по рамкам (entity)

@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.renderer.ShapeMode;
@@ -37,7 +37,7 @@ public class VanillaFly extends Module {
     private boolean lastRayHit;
 
     public VanillaFly() {
-        super(AddonTemplate.CATEGORY, "vanilla-fly", "Vanilla Elytra Fly.");
+        super(MeowHack.CATEGORY, "vanilla-fly", "Vanilla Elytra Fly.");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

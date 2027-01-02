@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.entity.EntityAddedEvent;
 import meteordevelopment.meteorclient.events.packets.PacketEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
@@ -27,7 +27,7 @@ import java.util.List;
 
 public class ExplosionProtector extends Module {
     public ExplosionProtector() {
-        super(AddonTemplate.CATEGORY, "explosion-protector", "Explosion protection.");
+        super(MeowHack.CATEGORY, "explosion-protector", "Explosion protection.");
     }
     private final SettingGroup groupDefault = settings.getDefaultGroup();
     Setting<Boolean> tnt = groupDefault.add(new BoolSetting.Builder()

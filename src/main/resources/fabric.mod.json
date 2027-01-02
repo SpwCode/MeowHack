@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "id": "addon-template",
+  "id": "meowhack",
   "version": "${version}",
   "name": "Meow Hack",
-  "description": "An addon template for Meteor Client addons.",
+  "description": "MeowHack addon for Meteor Client.",
   "authors": [
     "Spw"
   ],
   "contact": {
-    "repo": "https://github.com/MeteorDevelopment/meteor-addon-template"
+    "repo": "https://github.com/SpwCode/MeowHack"
   },
-  "icon": "assets/template/icon.png",
+  "icon": "assets/meowhack/icon.png",
   "environment": "client",
   "entrypoints": {
     "meteor": [
-      "meowhack.AddonTemplate"
+      "meowhack.MeowHack"
     ]
   },
   "mixins": [

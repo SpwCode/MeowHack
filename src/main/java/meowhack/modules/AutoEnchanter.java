@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -45,7 +45,7 @@ public class AutoEnchanter extends Module {
     );
 
     public AutoEnchanter() {
-        super(AddonTemplate.CATEGORY, "auto-enchanter",
+        super(MeowHack.CATEGORY, "auto-enchanter",
             "Автоматически снимает чары в точиле и зачаровывает предметы в столе зачарований.");
     }
 

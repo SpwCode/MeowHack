@@ -1,7 +1,7 @@
 package meowhack.modules;
 
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.pathing.BaritoneUtils;
@@ -106,7 +106,7 @@ public class MoveHelper extends Module {
     private BlockPos lastNearestBlock = null; // Хранит последний ближайший блок
 
     public MoveHelper() {
-        super(AddonTemplate.CATEGORY, "Move-Helper", "Assists player movement.");
+        super(MeowHack.CATEGORY, "Move-Helper", "Assists player movement.");
     }
 
     boolean unpessed;

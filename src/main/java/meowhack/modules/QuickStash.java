@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.game.OpenScreenEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.IntSetting;
@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screen.ingame.HandledScreen;
 
 public class QuickStash extends Module {
     public QuickStash() {
-        super(AddonTemplate.CATEGORY, "Quick Stash", "Быстро перемещает предметы между инвентарём и сундуками.");
+        super(MeowHack.CATEGORY, "Quick Stash", "Быстро перемещает предметы между инвентарём и сундуками.");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

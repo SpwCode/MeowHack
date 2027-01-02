@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.entity.player.BreakBlockEvent;
 import meteordevelopment.meteorclient.events.entity.player.StartBreakingBlockEvent;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
@@ -34,7 +34,7 @@ public class Xynta extends Module {
     );
 
     public Xynta() {
-        super(AddonTemplate.CATEGORY, "Xynta", "Obsidian double breaker");
+        super(MeowHack.CATEGORY, "Xynta", "Obsidian double breaker");
     }
     BlockPos neighborPos = null;
 

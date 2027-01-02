@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 
 import meteordevelopment.meteorclient.events.game.GameLeftEvent;
 import meteordevelopment.meteorclient.events.game.OpenScreenEvent;
@@ -135,7 +135,7 @@ public class DmSpam extends Module {
     private long currentTick;
 
     public DmSpam() {
-        super(AddonTemplate.CATEGORY, "dm-spam", "Spams messages in players direct messages.");
+        super(MeowHack.CATEGORY, "dm-spam", "Spams messages in players direct messages.");
     }
 
     @EventHandler

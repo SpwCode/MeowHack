@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
     @Mixin(Camera.class)
-    abstract class ExampleMixin implements ICamera {
+    abstract class FreeLookCameraMixin implements ICamera {
         @ModifyArgs(method = "update", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/Camera;setRotation(FF)V"))
         private void onUpdateSetRotationArgs(Args args) {
 

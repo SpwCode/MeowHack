@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.packets.PacketEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -50,7 +50,7 @@ public class AutoShutdownOnKick extends Module {
     );
 
     public AutoShutdownOnKick() {
-        super(AddonTemplate.CATEGORY,"auto-shutdown-on-kick", "Выключает компьютер после кика с сервера.");
+        super(MeowHack.CATEGORY,"auto-shutdown-on-kick", "Выключает компьютер после кика с сервера.");
     }
 
     @EventHandler

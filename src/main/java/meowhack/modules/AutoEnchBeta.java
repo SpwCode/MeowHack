@@ -2,7 +2,7 @@ package meowhack.modules;
 
 
 import com.ibm.icu.impl.ICUResourceBundleReader;
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.gui.GuiTheme;
@@ -78,7 +78,7 @@ public class AutoEnchBeta extends Module {
 
 
     public AutoEnchBeta() {
-        super(AddonTemplate.CATEGORY, "Auto-Ench-Beta", "Automatically do stuff.");
+        super(MeowHack.CATEGORY, "Auto-Ench-Beta", "Automatically do stuff.");
 
         if (!file.exists()) {
             file = null;

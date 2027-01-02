@@ -1,6 +1,6 @@
 package meowhack.hud;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
 import meteordevelopment.meteorclient.systems.hud.HudRenderer;
@@ -9,7 +9,7 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class HudExperience extends HudElement {
-    public static final HudElementInfo<HudExperience> INFO = new HudElementInfo<>(AddonTemplate.HUD_GROUP, "Experience Level info", "HUD element.", HudExperience::new);
+    public static final HudElementInfo<HudExperience> INFO = new HudElementInfo<>(MeowHack.HUD_GROUP, "Experience Level info", "HUD element.", HudExperience::new);
 
     public HudExperience() {
         super(INFO);

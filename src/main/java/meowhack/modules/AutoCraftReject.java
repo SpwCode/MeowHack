@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.ItemListSetting;
@@ -53,7 +53,7 @@ public class AutoCraftReject extends Module {
     );
 
     public AutoCraftReject() {
-        super(AddonTemplate.CATEGORY, "auto-craft-reject", "Automatically crafts items.");
+        super(MeowHack.CATEGORY, "auto-craft-reject", "Automatically crafts items.");
     }
 
     @EventHandler

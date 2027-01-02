@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -95,7 +95,7 @@ public class VanillaFlyHighway extends Module {
     public float cameraPitch;
 
     public VanillaFlyHighway() {
-        super(AddonTemplate.CATEGORY, "Vanilla-Fly-Highway", "Cursed go brrrr..");
+        super(MeowHack.CATEGORY, "Vanilla-Fly-Highway", "Cursed go brrrr..");
     }
 
     @Override

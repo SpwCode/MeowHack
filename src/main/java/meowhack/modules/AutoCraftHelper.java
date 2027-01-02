@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -66,7 +66,7 @@ public class AutoCraftHelper extends Module {
     );
 
     public AutoCraftHelper() {
-        super(AddonTemplate.CATEGORY, "auto-craft-helper", "Helps you to automatically crafts items.");
+        super(MeowHack.CATEGORY, "auto-craft-helper", "Helps you to automatically crafts items.");
     }
 
     int wait;

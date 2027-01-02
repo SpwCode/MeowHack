@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 
 import fi.dy.masa.litematica.data.DataManager;
 import fi.dy.masa.litematica.world.SchematicWorldHandler;
@@ -105,7 +105,7 @@ public class FlyHelper2 extends Module {
     private int delayTimer;
 
     public FlyHelper2() {
-        super(AddonTemplate.CATEGORY, "FlyHelper2", "Prevent the player from losing the respawn point.");
+        super(MeowHack.CATEGORY, "FlyHelper2", "Prevent the player from losing the respawn point.");
     }
     boolean unpessed;
     boolean blockFound;

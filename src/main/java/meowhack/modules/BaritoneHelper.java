@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.game.ReceiveMessageEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.IntSetting;
@@ -64,7 +64,7 @@ public class BaritoneHelper extends Module {
     private int positionCheckCounter = 0;
 
     public BaritoneHelper() {
-        super(AddonTemplate.CATEGORY, "Baritone-helper", "Automatically execute specific commands.");
+        super(MeowHack.CATEGORY, "Baritone-helper", "Automatically execute specific commands.");
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)

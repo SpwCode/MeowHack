@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.game.ReceiveMessageEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.Settings;
@@ -20,7 +20,7 @@ public class ChatResponderModule extends Module {
         .build();
 
     public ChatResponderModule() {
-        super(AddonTemplate.CATEGORY, "LM ChatBot", "Отвечает на сообщения через LM Studio");
+        super(MeowHack.CATEGORY, "LM ChatBot", "Отвечает на сообщения через LM Studio");
     }
 
     @EventHandler

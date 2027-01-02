@@ -1,6 +1,6 @@
 package meowhack.hud;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.hud.HudElement;
 import meteordevelopment.meteorclient.systems.hud.HudElementInfo;
@@ -13,7 +13,7 @@ import net.minecraft.stat.Stats;
 
 public class HudShulkerKills extends HudElement {
     public static final HudElementInfo<HudShulkerKills> INFO = new HudElementInfo<>(
-        AddonTemplate.HUD_GROUP,
+        MeowHack.HUD_GROUP,
         "Shulker Kills",
         "Shows shulker kills from server statistics.",
         HudShulkerKills::new

@@ -1,7 +1,7 @@
 package meowhack.modules;
 
 import fi.dy.masa.itemscroller.util.InventoryUtils;
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.IntSetting;
@@ -40,7 +40,7 @@ public class AutoTrade extends Module {
 
 
     public AutoTrade() {
-        super(AddonTemplate.CATEGORY, "Auto Trade", "This module use ItemScroller mod to trade with villagers automatically. ItemScroller required.");
+        super(MeowHack.CATEGORY, "Auto Trade", "This module use ItemScroller mod to trade with villagers automatically. ItemScroller required.");
     }
 
     @Override

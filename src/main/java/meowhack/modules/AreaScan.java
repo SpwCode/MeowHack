@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.BlockPosSetting;
 import meteordevelopment.meteorclient.settings.IntSetting;
@@ -47,7 +47,7 @@ public class AreaScan extends Module {
     );
 
     public AreaScan() {
-        super(AddonTemplate.CATEGORY, "Area-Scan", "Spiral movement");
+        super(MeowHack.CATEGORY, "Area-Scan", "Spiral movement");
     }
 
     float yaw = 180;

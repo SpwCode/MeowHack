@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
@@ -9,7 +9,7 @@ import meteordevelopment.orbit.EventHandler;
 
 public class HealthWalk extends Module {
     public HealthWalk() {
-        super(AddonTemplate.CATEGORY, "health-walk", "Walks forward/backward based on health.");
+        super(MeowHack.CATEGORY, "health-walk", "Walks forward/backward based on health.");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.orbit.EventHandler;
 import meteordevelopment.meteorclient.events.world.TickEvent;
@@ -33,7 +33,7 @@ public class AutoPilot extends Module {
     );
 
     public AutoPilot() {
-        super(AddonTemplate.CATEGORY, "Auto-Pilot", "Cursed go brrrr..");
+        super(MeowHack.CATEGORY, "Auto-Pilot", "Cursed go brrrr..");
     }
 
     float yaw = 180;

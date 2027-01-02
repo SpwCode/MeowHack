@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.pathing.BaritoneUtils;
 import meteordevelopment.meteorclient.settings.BlockPosSetting;
@@ -60,7 +60,7 @@ public class AreaScanNether extends Module {
     );
 
     public AreaScanNether() {
-        super(AddonTemplate.CATEGORY, "Area-Scan-Nether", "Spiral movement");
+        super(MeowHack.CATEGORY, "Area-Scan-Nether", "Spiral movement");
     }
 
     @Override

@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.game.ReceiveMessageEvent;
 import meteordevelopment.meteorclient.settings.BlockListSetting;
 import meteordevelopment.meteorclient.settings.Setting;
@@ -18,7 +18,7 @@ import java.util.List;
 
 public class Disconnect extends Module {
     public Disconnect() {
-        super(AddonTemplate.CATEGORY, "Disconnect", "Модуль ответа на текстовые команды");
+        super(MeowHack.CATEGORY, "Disconnect", "Модуль ответа на текстовые команды");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

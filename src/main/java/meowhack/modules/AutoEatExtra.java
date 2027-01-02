@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 
 import meteordevelopment.meteorclient.events.packets.PacketEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
@@ -33,7 +33,7 @@ import java.util.List;
 
 public class AutoEatExtra extends Module {
     public AutoEatExtra() {
-        super(AddonTemplate.CATEGORY, "auto-eat-extra", "Automatically eats fucking food.");
+        super(MeowHack.CATEGORY, "auto-eat-extra", "Automatically eats fucking food.");
     }
 
     private static final Class<? extends Module>[] AURAS = new Class[] { KillAura.class, CrystalAura.class, AnchorAura.class, BedAura.class };

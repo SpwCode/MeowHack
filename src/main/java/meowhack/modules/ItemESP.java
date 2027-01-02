@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
 import meteordevelopment.meteorclient.renderer.ShapeMode;
 import meteordevelopment.meteorclient.settings.*;
@@ -21,7 +21,7 @@ import java.util.List;
 
 public class ItemESP extends Module {
     public ItemESP() {
-        super(AddonTemplate.CATEGORY, "item-esp", "Renders specific dropped items through walls.");
+        super(MeowHack.CATEGORY, "item-esp", "Renders specific dropped items through walls.");
     }
 
     private final SettingGroup sgGeneral = settings.getDefaultGroup();

@@ -1,6 +1,6 @@
 package meowhack.hud;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
@@ -37,7 +37,7 @@ import java.util.*;
 public class ItemsNear extends HudElement {
 
     public static final HudElementInfo<ItemsNear> INFO =
-        new HudElementInfo<>(AddonTemplate.HUD_GROUP, "items-near", "Displays nearby items.", ItemsNear::new);
+        new HudElementInfo<>(MeowHack.HUD_GROUP, "items-near", "Displays nearby items.", ItemsNear::new);
 
     private final MinecraftClient mc = MinecraftClient.getInstance();
 

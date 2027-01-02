@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -136,7 +136,7 @@ public class VanillaNuker extends Module {
     private int noBlockTimer;
 
     public VanillaNuker() {
-        super(AddonTemplate.CATEGORY, "Vanilla-Nuker", "Breaks blocks around you.");
+        super(MeowHack.CATEGORY, "Vanilla-Nuker", "Breaks blocks around you.");
     }
 
     @Override

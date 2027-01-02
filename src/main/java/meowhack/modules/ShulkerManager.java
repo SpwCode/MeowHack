@@ -1,6 +1,6 @@
 package meowhack.modules;
 
-import meowhack.AddonTemplate;
+import meowhack.MeowHack;
 import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.settings.*;
 import meteordevelopment.meteorclient.systems.modules.Module;
@@ -50,7 +50,7 @@ public class ShulkerManager extends Module {
 
 
     public ShulkerManager() {
-        super(AddonTemplate.CATEGORY, "shulker-manager", "Loads or unloads shulker boxes with control.");
+        super(MeowHack.CATEGORY, "shulker-manager", "Loads or unloads shulker boxes with control.");
     }
 
     int wait;
